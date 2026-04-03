@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Vacation Planning - Cartagena, Colombia</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .checklist-item {
+            transition: all 0.2s ease;
+        }
+        .checklist-item:hover {
+            background-color: #f3f4f6;
+        }
+        .completed {
+            background-color: #d1fae5;
+            text-decoration: line-through;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+        }
+        .audio-visualizer {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .bar {
+            width: 4px;
+            background: #667eea;
+            animation: wave 1s ease-in-out infinite;
+        }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white p-6 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-4xl font-bold text-center mb-2">
+                <i class="fas fa-umbrella-beach mr-3"></i>
+                My Dream Vacation: Cartagena, Colombia
+            </h1>
+            <p class="text-center text-lg">Interactive Grammar Practice Presentation - Caribbean Paradise</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-4 py-4">
+                <button onclick="showSlide(0)" class="nav-btn px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                    <i class="fas fa-home mr-2"></i>Home
+                </button>
+                <button onclick="showSlide(1)" class="nav-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-calendar-alt mr-2"></i>Plans
+                </button>
+                <button onclick="showSlide(2)" class="nav-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-lightbulb mr-2"></i>Recommendations
+                </button>
+                <button onclick="showSlide(3)" class="nav-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-question-circle mr-2"></i>Questions
+                </button>
+                <button onclick="showSlide(4)" class="nav-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-list-check mr-2"></i>Checklist
+                </button>
+                <button onclick="showSlide(5)" class="nav-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition">
+                    <i class="fas fa-microphone mr-2"></i>Media
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Slide 0: Home -->
+        <div id="slide0" class="slide active">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8 card-hover">
+                    <h2 class="text-3xl font-bold text-center mb-6 text-purple-800">
+                        <i class="fas fa-map-marked-alt mr-3"></i>
+                        Welcome to My Cartagena Adventure!
+                    </h2>
+                    
+                    <div class="bg-yellow-50 p-6 rounded-lg mb-8">
+                        <h3 class="text-xl font-bold mb-4 text-yellow-800">
+                            <i class="fas fa-info-circle mr-2"></i>
+                            About Cartagena, Colombia
+                        </h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Cartagena, located on the Caribbean coast of Colombia, is one of the most popular tourist destinations in the country. 
+                            It is famous for its colonial architecture, tropical climate, beautiful beaches, and vibrant culture. 
+                            The city offers a perfect blend of history, beaches, and Caribbean charm.
+                        </p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-yellow-500 to-orange-600 text-white p-6 rounded-lg">
+                                <i class="fas fa-umbrella-beach text-5xl mb-4"></i>
+                                <h3 class="text-xl font-bold mb-2">Destination</h3>
+                                <p class="text-lg">Cartagena, Colombia</p>
+                                <p class="text-sm mt-2">🌴 Caribbean Coast Paradise</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-blue-500 to-cyan-600 text-white p-6 rounded-lg">
+                                <i class="fas fa-calendar-alt text-5xl mb-4"></i>
+                                <h3 class="text-xl font-bold mb-2">Best Time</h3>
+                                <p class="text-lg">Dec - April (Dry Season)</p>
+                                <p class="text-sm mt-2">☀️ Perfect Weather</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-lg">
+                                <i class="fas fa-money-bill-wave text-5xl mb-4"></i>
+                                <h3 class="text-xl font-bold mb-2">Budget</h3>
+                                <p class="text-lg">$120K - $600K COP/day</p>
+                                <p class="text-sm mt-2">💰 All Budget Levels</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-purple-800">
+                            <i class="fas fa-graduation-cap mr-2"></i>
+                            Grammar Focus Areas
+                        </h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <i class="fas fa-future text-purple-600 text-2xl mb-2"></i>
+                                <p class="font-semibold">Will vs Be Going To</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <i class="fas fa-key text-purple-600 text-2xl mb-2"></i>
+                                <p class="font-semibold">Modal Verbs</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <i class="fas fa-comments text-purple-600 text-2xl mb-2"></i>
+                                <p class="font-semibold">Indirect Questions</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <i class="fas fa-tasks text-purple-600 text-2xl mb-2"></i>
+                                <p class="font-semibold">Planning Vocabulary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: Vacation Plans (Will vs Be Going To) -->
+        <div id="slide1" class="slide">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-purple-800">
+                        <i class="fas fa-calendar-check mr-3"></i>
+                        My Vacation Plans
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-blue-800">
+                                <i class="fas fa-bullseye mr-2"></i>
+                                Plans with "Be Going To" (Pre-decided Plans)
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                    <span><strong>I am going to visit</strong> Cartagena during the dry season.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                    <span><strong>We are going to stay</strong> in the Historic Center for 3 nights.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                    <span><strong>I am going to explore</strong> the Castillo San Felipe de Barajas.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-blue-600 mt-1 mr-3"></i>
+                                    <span><strong>My friends are going to join</strong> me for the Rosario Islands tour.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-green-800">
+                                <i class="fas fa-magic mr-2"></i>
+                                Spontaneous Decisions with "Will"
+                            </h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-green-600 mt-1 mr-3"></i>
+                                    <span>"If the weather is perfect, <strong>I will take</strong> lots of photos at the city walls."</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-green-600 mt-1 mr-3"></i>
+                                    <span>"When I see the Caribbean sunset, <strong>I will feel</strong> amazed."</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-green-600 mt-1 mr-3"></i>
+                                    <span>"If I get lost in Getsemaní, <strong>I will ask</strong> locals for directions."</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-green-600 mt-1 mr-3"></i>
+                                    <span>"When I try ceviche, <strong>I will probably love</strong> it!"</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-yellow-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-yellow-800">
+                                <i class="fas fa-exchange-alt mr-2"></i>
+                                Interactive Practice
+                            </h3>
+                            <p class="mb-4">Choose the correct form:</p>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded border-l-4 border-yellow-500">
+                                    <p>I _______ visit the Castillo San Felipe tomorrow. (already planned)</p>
+                                    <button onclick="checkAnswer(this, 'am going to')" class="mt-2 px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">Check Answer</button>
+                                </div>
+                                <div class="bg-white p-3 rounded border-l-4 border-yellow-500">
+                                    <p>I think I _______ try arepas for lunch today. (spontaneous)</p>
+                                    <button onclick="checkAnswer(this, 'will')" class="mt-2 px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">Check Answer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Recommendations with Modal Verbs -->
+        <div id="slide2" class="slide">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-purple-800">
+                        <i class="fas fa-lightbulb mr-3"></i>
+                        Travel Recommendations
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-orange-800">
+                                <i class="fas fa-shield-alt mr-2"></i>
+                                Safety & Advice
+                            </h3>
+                            <ul class="space-y-2">
+                                <li><strong>You should</strong> stay in tourist areas for safety.</li>
+                                <li><strong>You must</strong> agree on taxi prices before riding.</li>
+                                <li><strong>You shouldn't</strong> show valuables in public.</li>
+                                <li><strong>You ought to</strong> use trusted transportation apps.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-indigo-800">
+                                <i class="fas fa-money-bill-wave mr-2"></i>
+                                Budget Recommendations (COP 💰)
+                            </h3>
+                            <ul class="space-y-2">
+                                <li><strong>You might want to</strong> budget $120K-$180K COP/day (budget).</li>
+                                <li><strong>You could</strong> spend $200K-$350K COP/day (mid-range).</li>
+                                <li><strong>You may need</strong> $600K+ COP/day (luxury).</li>
+                                <li><strong>You'd better</strong> avoid January and holidays for better prices.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-green-800">
+                                <i class="fas fa-utensils mr-2"></i>
+                                Food & Dining
+                            </h3>
+                            <ul class="space-y-2">
+                                <li><strong>You must try</strong> local arepas and ceviche.</li>
+                                <li><strong>You should taste</strong> coconut rice with seafood.</li>
+                                <li><strong>You could experience</strong> street food for $30K-$50K COP/day.</li>
+                                <li><strong>You might enjoy</strong> tourist restaurants ($30K-$70K COP per meal).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-purple-800">
+                                <i class="fas fa-taxi mr-2"></i>
+                                Transportation Tips
+                            </h3>
+                            <ul class="space-y-2">
+                                <li><strong>You should use</strong> inDrive or Uber for fair prices.</li>
+                                <li><strong>You must expect</strong> $10K-$20K COP for short taxi rides.</li>
+                                <li><strong>You'd better</strong> download Waze for traffic updates.</li>
+                                <li><strong>You might want to</strong> try public buses ($2,500 COP).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-pink-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-pink-800">
+                            <i class="fas fa-gamepad mr-2"></i>
+                            Modal Verb Quiz
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg">
+                                <p class="font-semibold mb-2">Complete the sentence:</p>
+                                <p class="mb-3">"When visiting the Historic Center, you _______ wear comfortable shoes."</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="checkModalAnswer(this, 'should')" class="px-3 py-1 bg-pink-200 rounded hover:bg-pink-300">should</button>
+                                    <button onclick="checkModalAnswer(this, 'must')" class="px-3 py-1 bg-pink-200 rounded hover:bg-pink-300">must</button>
+                                    <button onclick="checkModalAnswer(this, 'could')" class="px-3 py-1 bg-pink-200 rounded hover:bg-pink-300">could</button>
+                                    <button onclick="checkModalAnswer(this, 'might')" class="px-3 py-1 bg-pink-200 rounded hover:bg-pink-300">might</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Indirect Questions -->
+        <div id="slide3" class="slide">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-purple-800">
+                        <i class="fas fa-question-circle mr-3"></i>
+                        Questions for Your Vacation
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="bg-teal-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-teal-800">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Direct vs Indirect Questions
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h4 class="font-bold text-red-600 mb-2">Direct Questions:</h4>
+                                    <ul class="space-y-2 text-sm">
+                                        <li>"Where is the nearest station?"</li>
+                                        <li>"How much does this cost?"</li>
+                                        <li>"When does the train leave?"</li>
+                                        <li>"Can you help me?"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <h4 class="font-bold text-green-600 mb-2">Indirect Questions:</h4>
+                                    <ul class="space-y-2 text-sm">
+                                        <li>"Could you tell me where the nearest station is?"</li>
+                                        <li>"I wonder how much this costs."</li>
+                                        <li>"Do you know when the train leaves?"</li>
+                                        <li>"I was wondering if you could help me."</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-blue-800">
+                                <i class="fas fa-comments mr-2"></i>
+                                Vacation Scenario Questions
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <p class="font-semibold text-blue-700">At the Hotel:</p>
+                                    <ul class="space-y-2 mt-2">
+                                        <li>"Could you tell me what time breakfast is served?"</li>
+                                        <li>"I was wondering if there's a pool available."</li>
+                                        <li>"Do you know how I can get to the Historic Center?"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <p class="font-semibold text-blue-700">At a Restaurant:</p>
+                                    <ul class="space-y-2 mt-2">
+                                        <li>"Could you recommend what today's specialty is?"</li>
+                                        <li>"I was wondering if the ceviche is spicy."</li>
+                                        <li>"Do you know what the local dish is?"</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg">
+                                    <p class="font-semibold text-blue-700">Tourist Information:</p>
+                                    <ul class="space-y-2 mt-2">
+                                        <li>"Could you tell me where Castillo San Felipe is located?"</li>
+                                        <li>"I was wondering if there are tours to the Rosario Islands."</li>
+                                        <li>"Do you know where I can buy tour tickets?"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-yellow-800">
+                                <i class="fas fa-pencil-alt mr-2"></i>
+                                Create Your Own Questions
+                            </h3>
+                            <p class="mb-4">Transform these direct questions into indirect questions:</p>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-semibold">Direct: "Where is the best ceviche restaurant?"</p>
+                                    <input type="text" placeholder="Your indirect question..." class="w-full mt-2 p-2 border rounded">
+                                </div>
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-semibold">Direct: "How much does the Rosario Islands tour cost?"</p>
+                                    <input type="text" placeholder="Your indirect question..." class="w-full mt-2 p-2 border rounded">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Interactive Checklist -->
+        <div id="slide4" class="slide">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-purple-800">
+                        <i class="fas fa-list-check mr-3"></i>
+                        Vacation Planning Checklist
+                    </h2>
+
+                    <div class="space-y-4" id="checklist">
+                        <!-- Checklist items will be generated by JavaScript -->
+                    </div>
+
+                    <div class="mt-6 bg-gradient-to-r from-purple-500 to-pink-500 text-white p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-3">Progress Tracker</h3>
+                        <div class="bg-white bg-opacity-20 rounded-full h-6 mb-3">
+                            <div id="progressBar" class="bg-white rounded-full h-6 transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="progressText" class="text-center font-semibold">0 of 12 tasks completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Media Recording -->
+        <div id="slide5" class="slide">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-purple-800">
+                        <i class="fas fa-microphone mr-3"></i>
+                        Record Your Vacation Plans
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-red-800">
+                                <i class="fas fa-video mr-2"></i>
+                                Video Recording
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <video id="videoPreview" class="w-full rounded-lg bg-black" style="display:none;"></video>
+                                    <div id="videoPlaceholder" class="w-full h-48 bg-gray-200 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-video text-4xl text-gray-400"></i>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="startVideoRecording()" class="flex-1 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+                                        <i class="fas fa-record-vinyl mr-2"></i>Start Recording
+                                    </button>
+                                    <button onclick="stopVideoRecording()" class="flex-1 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                                        <i class="fas fa-stop mr-2"></i>Stop
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    <p class="font-semibold mb-2">Recording Prompts:</p>
+                                    <ul class="space-y-1">
+                                        <p class="mb-3">• Describe your Cartagena plans using "will" and "be going to"</p>
+                                        <p class="mb-3">• Give recommendations using modal verbs about safety and budget</p>
+                                        <p>• Ask indirect questions about activities and transportation</p>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold mb-4 text-blue-800">
+                                <i class="fas fa-microphone-alt mr-2"></i>
+                                Audio Recording
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg">
+                                    <div id="audioVisualizer" class="audio-visualizer justify-center">
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                        <div class="bar"></div>
+                                    </div>
+                                    <audio id="audioPreview" controls class="w-full mt-4" style="display:none;"></audio>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="startAudioRecording()" class="flex-1 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                        <i class="fas fa-microphone mr-2"></i>Start Recording
+                                    </button>
+                                    <button onclick="stopAudioRecording()" class="flex-1 px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                                        <i class="fas fa-stop mr-2"></i>Stop
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    <p class="font-semibold mb-2">Speaking Topics:</p>
+                                    <ul class="space-y-1">
+                                        <p class="mb-3">• Your Cartagena vacation plans and expectations</p>
+                                        <p class="mb-3">• Safety recommendations for Caribbean travel</p>
+                                        <p>• Questions you might ask locals about the city</p>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-green-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4 text-green-800">
+                            <i class="fas fa-star mr-2"></i>
+                            Recording Tips
+                        </h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <i class="fas fa-language text-3xl text-green-600 mb-2"></i>
+                                <p class="font-semibold">Use Target Grammar</p>
+                                <p class="text-sm">Include will/be going to, modals, and indirect questions</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <i class="fas fa-clock text-3xl text-green-600 mb-2"></i>
+                                <p class="font-semibold">2-3 Minutes</p>
+                                <p class="text-sm">Keep recordings concise but comprehensive</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <i class="fas fa-smile text-3xl text-green-600 mb-2"></i>
+                                <p class="font-semibold">Be Natural</p>
+                                <p class="text-sm">Speak clearly and show enthusiasm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white p-6 mt-12">
+        <div class="container mx-auto text-center">
+            <p class="text-lg mb-2">
+                <i class="fas fa-graduation-cap mr-2"></i>
+                Interactive English Grammar Learning Experience
+            </p>
+            <p>Created for Vacation Planning Practice • 2026</p>
+            <p>Melanie Molina Armesto</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentSlide = 0;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let audioStream = null;
+        let videoStream = null;
+
+        // Checklist items data
+        const checklistItems = [
+            { id: 1, text: "Choose Cartagena, Colombia as your destination", icon: "fa-map-marker-alt", completed: false },
+            { id: 2, text: "Set travel dates for dry season (December to April)", icon: "fa-calendar-alt", completed: false },
+            { id: 3, text: "Create budget in COP: $120K-$180K (budget), $200K-$350K (mid-range), $600K+ (luxury)", icon: "fa-wallet", completed: false },
+            { id: 4, text: "Review travel documents: Colombian ID or passport, travel insurance", icon: "fa-passport", completed: false },
+            { id: 5, text: "Book transportation: plane or bus to Cartagena, download inDrive/Uber/Waze", icon: "fa-plane", completed: false },
+            { id: 6, text: "Book accommodation: Historic Center, Bocagrande, or Getsemaní areas", icon: "fa-bed", completed: false },
+            { id: 7, text: "Plan itinerary: Historic Center, Castillo San Felipe, Getsemaní, Rosario Islands, La Serrezuela", icon: "fa-route", completed: false },
+            { id: 8, text: "Download useful apps: Google Maps, Waze, Google Translate, Booking.com, Airbnb, inDrive", icon: "fa-mobile-alt", completed: false },
+            { id: 9, text: "Pack essentials: light clothes, swimsuit, sandals, sunglasses, hat, toiletries, chargers", icon: "fa-suitcase", completed: false },
+            { id: 10, text: "Prepare health kit: sunscreen, insect repellent, basic medicines, hand sanitizer", icon: "fa-first-aid", completed: false },
+            { id: 11, text: "Review safety tips: stay in tourist areas, don't show valuables, use trusted apps, keep emergency contacts", icon: "fa-shield-alt", completed: false },
+            { id: 12, text: "Inform someone about your plans: share itinerary, accommodation details, and contact information", icon: "fa-user-friends", completed: false }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeChecklist();
+            updateProgressBar();
+        });
+
+        // Slide navigation
+        function showSlide(slideIndex) {
+            const slides = document.querySelectorAll('.slide');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            slides[slideIndex].classList.add('active');
+            navButtons[slideIndex].classList.remove('bg-gray-200', 'text-gray-700');
+            navButtons[slideIndex].classList.add('bg-purple-600', 'text-white');
+            
+            currentSlide = slideIndex;
+        }
+
+        // Initialize checklist
+        function initializeChecklist() {
+            const checklistContainer = document.getElementById('checklist');
+            checklistContainer.innerHTML = '';
+            
+            checklistItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = `checklist-item bg-white p-4 rounded-lg border-2 ${item.completed ? 'border-green-500 bg-green-50' : 'border-gray-200'} cursor-pointer`;
+                itemElement.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas ${item.icon} text-2xl mr-4 ${item.completed ? 'text-green-600' : 'text-gray-400'}"></i>
+                            <span class="${item.completed ? 'completed' : ''}">${item.text}</span>
+                        </div>
+                        <div class="flex items-center">
+                            ${item.completed ? 
+                                '<i class="fas fa-check-circle text-green-600 text-2xl"></i>' : 
+                                '<i class="far fa-circle text-gray-400 text-2xl"></i>'}
+                        </div>
+                    </div>
+                `;
+                
+                itemElement.onclick = () => toggleChecklistItem(item.id);
+                checklistContainer.appendChild(itemElement);
+            });
+        }
+
+        // Toggle checklist item
+        function toggleChecklistItem(itemId) {
+            const item = checklistItems.find(i => i.id === itemId);
+            if (item) {
+                item.completed = !item.completed;
+                initializeChecklist();
+                updateProgressBar();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const completed = checklistItems.filter(item => item.completed).length;
+            const total = checklistItems.length;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `${completed} of ${total} tasks completed`;
+        }
+
+        // Grammar checking functions
+        function checkAnswer(button, correctAnswer) {
+            const container = button.parentElement;
+            const questionText = container.querySelector('p').textContent;
+            const userAnswer = prompt("Type your answer:");
+            
+            if (userAnswer && userAnswer.toLowerCase().includes(correctAnswer.toLowerCase())) {
+                button.textContent = 'Correct! ✓';
+                button.classList.remove('bg-yellow-500');
+                button.classList.add('bg-green-500');
+                container.classList.add('bg-green-50');
+            } else {
+                button.textContent = 'Try Again';
+                button.classList.remove('bg-yellow-500');
+                button.classList.add('bg-red-500');
+                setTimeout(() => {
+                    button.textContent = 'Check Answer';
+                    button.classList.remove('bg-red-500');
+                    button.classList.add('bg-yellow-500');
+                }, 2000);
+            }
+        }
+
+        function checkModalAnswer(button, correctAnswer) {
+            if (button.textContent === correctAnswer) {
+                button.classList.remove('bg-pink-200');
+                button.classList.add('bg-green-500', 'text-white');
+                button.disabled = true;
+                
+                // Disable other buttons
+                const buttons = button.parentElement.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    if (btn !== button) {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-50');
+                    }
+                });
+            } else {
+                button.classList.add('bg-red-500', 'text-white');
+                setTimeout(() => {
+                    button.classList.remove('bg-red-500', 'text-white');
+                }, 1000);
+            }
+        }
+
+        // Video recording functions
+        async function startVideoRecording() {
+            try {
+                videoStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                const videoPreview = document.getElementById('videoPreview');
+                const placeholder = document.getElementById('videoPlaceholder');
+                
+                videoPreview.srcObject = videoStream;
+                videoPreview.style.display = 'block';
+                placeholder.style.display = 'none';
+                videoPreview.play();
+                
+                recordedChunks = [];
+                mediaRecorder = new MediaRecorder(videoStream);
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    videoPreview.srcObject = null;
+                    videoPreview.src = url;
+                    videoPreview.controls = true;
+                    
+                    // Save the recording
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'vacation-planning-video.webm';
+                    a.click();
+                };
+                
+                mediaRecorder.start();
+            } catch (error) {
+                alert('Error accessing camera: ' + error.message);
+            }
+        }
+
+        function stopVideoRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                if (videoStream) {
+                    videoStream.getTracks().forEach(track => track.stop());
+                }
+            }
+        }
+
+        // Audio recording functions
+        async function startAudioRecording() {
+            try {
+                audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                recordedChunks = [];
+                mediaRecorder = new MediaRecorder(audioStream);
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const audioPreview = document.getElementById('audioPreview');
+                    audioPreview.src = url;
+                    audioPreview.style.display = 'block';
+                    
+                    // Save the recording
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'vacation-planning-audio.webm';
+                    a.click();
+                };
+                
+                mediaRecorder.start();
+                
+                // Show visualizer animation
+                document.getElementById('audioVisualizer').classList.add('pulse');
+            } catch (error) {
+                alert('Error accessing microphone: ' + error.message);
+            }
+        }
+
+        function stopAudioRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                if (audioStream) {
+                    audioStream.getTracks().forEach(track => track.stop());
+                }
+                document.getElementById('audioVisualizer').classList.remove('pulse');
+            }
+        }
+    </script>
+</body>
+</html>
